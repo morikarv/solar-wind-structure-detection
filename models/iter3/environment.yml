@@ -1,0 +1,25 @@
+name: solar-wind-iter3
+channels:
+  - conda-forge
+  - nodefaults
+dependencies:
+  - python=3.11
+  - pip
+  - numpy>=1.26,<2
+  - pandas>=2.2,<3
+  - scipy>=1.13,<2
+  - matplotlib>=3.8,<4
+  - pywavelets>=1.6,<2
+  - pyarrow>=16
+  - requests>=2.31,<3
+  - beautifulsoup4>=4.12,<5
+  - tqdm>=4.66,<5
+  - ipykernel>=6.29
+  - ipywidgets>=8,<9
+  - jupyterlab>=4,<5
+  - xarray
+  - cdflib
+  - pytorch>=2.6,<3
+  - scikit-learn=1.9.1
+  - pip:
+      - cdasws>=1.8,<2
