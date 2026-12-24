@@ -1,0 +1,14 @@
+**
+!Dockerfile
+!alembic.ini
+!eda/decompositions.py
+!models/iter4/audio_mel_decompositions.py
+!models/iter5/physical_invariants.py
+!models/iter7_full/model.py
+!models/iter7_full/reports/iter7_full_best_weights.pt
+!service/
+!service/**
+**/__pycache__/
+**/.pytest_cache/
+service/tests/
+service/export.py

@@ -1,0 +1,4 @@
+-r requirements.txt
+torch==2.7.0
+pytest>=8,<10
+ruff>=0.11

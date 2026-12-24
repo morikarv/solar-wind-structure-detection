@@ -1,0 +1,63 @@
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Environments & virtualenvs
+.venv/
+.venv*/
+venv/
+ENV/
+env/
+
+# OS metadata
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+
+# IDE configurations
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Project Legacy models & rudiments
+legacy/
+
+# All datasets, caches, raw/processed telemetry & model weights (keep only scripts)
+*.pt
+*.pth
+*.ckpt
+*.h5
+*.parquet
+*.cdf
+*.npz
+*.npy
+*.pkl
+checkpoints/
+cache/
+data/*
+!data/*.py
+!data/README.md
+models/*/data/
+
+# Logs & temporary files
+*.log
+/tmp/
+.ipynb_checkpoints/
+models/checkpoint3_reports/
+
+
+# Local FastAPI configuration and databases
+.env
+.env.*
+!.env.example
+solar.db*
+.pytest_cache/
+.ruff_cache/
+!models/iter7_full/reports/iter7_full_best_weights.pt
+!service/assets/wind_week.npz
