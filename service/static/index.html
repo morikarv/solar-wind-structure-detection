@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Solar Wind · Анализ солнечного ветра</title>
+  <link rel="stylesheet" href="/static/style.css">
+  <script defer src="/plotly.min.js"></script><script defer src="/static/app.js"></script>
+</head>
+<body>
+<header><div class="wrap top">
+  <div class="brand"><svg viewBox="0 0 42 42" width="38" height="38" aria-hidden="true">
+    <g fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round">
+      <path d="M5 18a14 14 0 0 1 27-4M7 25a14 14 0 0 0 24 3M5 21h13q5 0 7-3t6-3h7M12 25h8q5 0 7-3t6-3h6M19 29h2q5 0 8-3t5-3h3"/>
+      <path d="M11 16a8 8 0 0 1 14-2"/></g></svg>Solar Wind</div>
+  <nav aria-label="Страницы"><button data-tab="review" class="selected">Обзор</button><button data-tab="research">Эксперименты</button><button data-tab="comparison">Сравнение моделей</button><button data-tab="journal">История</button></nav>
+  <a class="doc" href="/docs" target="_blank" rel="noopener">API ↗</a>
+</div></header>
+<main class="wrap">
+<div role="status" id="notice" hidden></div>
+<section id="review">
+  <div class="heading"><div><div class="eyebrow">МАГНИТНОЕ ПОЛЕ И ПЛАЗМА · UTC</div><h1>Солнечный ветер</h1></div>
+    <div class="actions"><button id="week" class="primary">Последние 7 дней</button><button id="demoWeek">Демо Wind · 7 дней</button><button id="rangeToggle" aria-expanded="false">Выбрать даты <span>⌄</span></button></div>
+  </div>
+  <form id="range" hidden>
+    <label>Данные <select id="dataset"><option value="archive">Онлайн-архив</option><option value="demo">Демо Wind · 6–12 марта 2016</option></select></label>
+    <label>С <input type="date" id="start" min="1995-01-01" required></label>
+    <label>По <input type="date" id="end" min="1995-01-01" required></label>
+    <button class="primary" type="submit">Собрать и классифицировать</button><small>До 31 дня включительно, UTC</small>
+  </form>
+  <div id="progress" hidden role="status"><div class="spinner"></div>Загружаем измерения и проверяем окна обеими моделями…</div>
+  <div class="summary"><div><strong id="source"></strong> <span id="period"></span></div><button id="back" class="link" hidden>← К периоду</button></div>
+  <div class="layout">
+    <article class="card chart">
+      <div class="chartHead"><h2>Параметры ветра</h2><button class="link" id="reset">Сбросить масштаб</button></div>
+      <div id="plot" aria-label="Синхронные графики скорости, магнитного поля, плотности и температуры"></div>
+      <div class="hint" id="hint">Проведите по графику, чтобы увеличить участок.</div>
+    </article>
+    <aside class="card" id="prediction">
+      <h2>Классификация за 5 часов</h2><div id="window" class="muted"></div>
+      <div class="actions" id="stepWindow" hidden>
+        <button class="link" id="earlier">← Раньше</button>
+        <button class="link" id="later">Позже →</button>
+      </div>
+      <div id="truth" hidden></div>
+      <div id="scores"></div>
+      <small class="rfNote">* В статье Li et al. (2020) Random Forest обучен на OMNI. Здесь мы обучили его на Wind с другими признаками.</small>
+      <div id="note" class="muted"></div>
+      <button id="log" hidden>Записать в историю</button>
+    </aside>
+  </div>
+  <article class="card list" id="slices" hidden>
+    <div class="chartHead"><h2>Как меняется ответ iter7_full</h2><span class="muted">Порог события 42% · UTC</span></div>
+    <div class="actions" id="alignment"></div>
+    <p id="sliceMethod"></p>
+    <div class="scroll"><table>
+      <thead><tr><th>Длина</th><th>Начало</th><th>Опорное время</th><th>Конец</th><th>Оценка события</th><th>Решение</th><th>Тип при срабатывании</th></tr></thead>
+      <tbody id="sliceRows"></tbody>
+    </table></div>
+    <p>Опорное время приходится на 120-ю минуту каждого среза. В потоке это гипотеза о начале события. Для расчёта используются только измерения внутри среза. Основной ответ за 5 часов сохраняется отдельно.</p>
+  </article>
+  <article class="card list" id="catalogPanel" hidden>
+    <h2>События из каталога SIRCAT</h2>
+    <p>Пунктир отмечает вход в быстрый поток по SIRCAT. Выберите, через сколько минут после этой отметки заканчивается пятичасовое окно.</p>
+    <small class="rfNote">* В статье Li et al. (2020) Random Forest обучен на OMNI. Здесь мы обучили его на Wind с другими признаками.</small>
+    <div class="actions" id="catalogHorizon"></div>
+    <p id="catalogWindow"></p>
+    <div class="scroll"><table><thead><tr><th>Отметка SIRCAT, UTC</th><th>Разметка</th><th>iter7_full</th><th>RF из статьи<sup>*</sup></th><th></th></tr></thead><tbody id="catalog"></tbody></table></div>
+  </article>
+  <article class="card list" id="detections" hidden>
+    <div class="chartHead"><h2>Возможные события</h2><span id="coverage" class="muted"></span></div>
+    <p>Показаны соседние срабатывания одного класса. Время соответствует концу окна анализа. Границы физических событий требуют проверки.</p>
+    <div class="scroll"><table><thead><tr><th>Первое окно, UTC</th><th>Последнее окно</th><th>Класс</th><th>Окон</th><th></th></tr></thead><tbody id="events"></tbody></table></div>
+  </article>
+  <article class="card list"><div class="chartHead"><h2>Размеченные примеры Wind</h2><span class="muted">Доступны без интернета</span></div>
+    <p>Выберите пятичасовой срез тестовой выборки, чтобы сравнить ответы моделей с разметкой. Подборка включает случаи расхождения моделей.</p>
+    <div id="examples"></div>
+  </article>
+</section>
+<section id="research" hidden>
+  <div class="heading">
+    <div><div class="eyebrow">ИССЛЕДОВАНИЕ СОЛНЕЧНОГО ВЕТРА</div><h1>Эксперименты</h1></div>
+    <div class="actions"><button id="refreshResearch">Обновить</button><button id="newResearch" class="primary" aria-expanded="false">Проверить порог</button></div>
+  </div>
+  <form id="thresholdForm" hidden>
+    <p>Проверка iter7_full на 508 тестовых окнах Wind. Пересчитываем метрики по сохранённым оценкам при четырёх сдвигах. Рабочий порог остаётся 42%. Для записи эксперимента нужен пароль администратора.</p>
+    <label>Порог, % <input required id="threshold" type="number" min="0" max="100" step="0.1" value="42"></label>
+    <label>Пароль admin <input id="researchPassword" required type="password" autocomplete="off"></label>
+    <button class="primary" type="submit">Рассчитать и сохранить</button>
+  </form>
+  <div class="researchGrid">
+    <aside class="card">
+      <div class="chartHead"><h2>Каталог</h2><span id="researchCount" class="muted"></span></div>
+      <label>Данные <select id="researchDataset"><option value="">Все наборы</option><option>Wind</option><option>OMNI</option></select></label>
+      <div id="researchList"></div>
+      <div class="pages"><button id="researchPrev">← Назад</button><button id="researchNext">Далее →</button></div>
+    </aside>
+    <article class="card list" id="researchDetail">
+      <div class="chartHead"><h2 id="researchTitle"></h2><a id="researchJson" target="_blank" rel="noopener">JSON ↗</a></div>
+      <p id="researchMeta"></p><p id="researchProtocol"></p>
+      <div class="actions" id="researchControls"></div>
+      <div id="researchPlot" aria-label="Метрики эксперимента"></div>
+      <div class="scroll"><table><thead id="researchHead"></thead><tbody id="researchBody"></tbody></table></div>
+      <p id="researchSource"></p>
+    </article>
+  </div>
+</section>
+<section id="journal" hidden>
+  <div class="heading"><h1>История предсказаний</h1><button id="refresh">Обновить</button></div>
+  <article class="card list">
+    <div class="filters"><label>Класс <select id="filter"><option value="">Все классы</option><option value="background">Фон</option><option value="SIR_CIR">SIR/CIR</option><option value="CME_ICME">CME/ICME</option></select></label>
+    <label>Источник <select id="origin"><option value="">Все источники</option><option>SOLAR-1</option><option>Wind</option><option value="Wind-demo">Демо Wind</option><option value="manual">Запросы /forward</option></select></label></div>
+    <div class="scroll"><table><thead><tr><th>Конец окна, UTC</th><th>Источник</th><th>iter7_full</th><th>RF из статьи<sup>*</sup></th><th></th></tr></thead><tbody id="rows"></tbody></table></div>
+    <small class="rfNote">* В статье Li et al. (2020) Random Forest обучен на OMNI. Здесь мы обучили его на Wind с другими признаками.</small>
+    <div class="pages"><button id="prev">←</button><span id="count"></span><button id="next">→</button></div>
+  </article>
+</section>
+<section id="comparison" hidden>
+  <div class="heading"><h1>Сравнение моделей</h1><div id="size"></div></div>
+  <div class="actions" id="experiments"></div>
+  <div id="iterPanel" hidden>
+    <article class="card list">
+      <div class="chartHead"><h2>До и после отметки каталога</h2><a href="/static/iter7_window_metrics.csv" download>Скачать CSV ↓</a></div>
+      <div class="actions" id="datasets"></div>
+      <p id="iterSample"></p>
+      <small class="rfNote">* В статье Li et al. (2020) Random Forest обучен на OMNI. Здесь мы обучили его на Wind с другими признаками.</small>
+      <div class="actions" id="windows"></div>
+      <p id="iterMethod"></p>
+      <label class="cohort"><input type="checkbox" id="iterClean"> Достаточно измерений во всех 14 срезах</label>
+      <div class="filters iterControls">
+        <label>Метрика <select id="iterMetric">
+          <option value="event_f1">F1 обнаружения</option>
+          <option value="event_recall">Recall события</option>
+          <option value="event_precision">Precision события</option>
+          <option value="false_alarms">Ложные тревоги</option>
+          <option value="event_ba">Balanced Accuracy · обнаружение</option>
+          <option value="type_ba">Balanced Accuracy · тип события</option>
+          <option value="type_accuracy">Accuracy · тип события</option>
+          <option value="overall_ba">Balanced Accuracy · три класса</option>
+          <option value="macro_f1">Macro F1 · три класса</option>
+          <option value="bg_recall">Recall · фон</option>
+          <option value="sir_recall">Recall · SIR/CIR</option>
+          <option value="icme_recall">Recall · CME/ICME</option>
+        </select></label>
+      </div>
+      <div class="scroll"><table><thead id="iterHead"></thead><tbody id="iterBody"></tbody></table></div>
+      <p>Зелёным выделен лучший результат в строке. Нажмите на время среза, чтобы увидеть число срабатываний и ошибки. Различия на малых выборках могут быть случайными.</p>
+    </article>
+    <article class="card list">
+      <h2 id="iterTitle"></h2>
+      <div class="scroll"><table><thead><tr><th>Модель</th><th>Найдено событий</th><th>Ложные тревоги</th><th>Верно SIR/CIR</th><th>Верно CME/ICME</th><th>F1 события</th><th>Macro F1</th></tr></thead><tbody id="iterCounts"></tbody></table></div>
+      <p>Для детекции порог iter7_full равен 0,42, iter7_v2 — 0,40. У RF берём итоговый класс. Тип события оценивается на всех истинных событиях. Число верных SIR и ICME учитывает пропуски детектора.</p>
+      <p>Время отсчитывается от начала ICME или входа в быстрый поток SIR. Отрицательное смещение означает срез до каталожной отметки. У SIR сжатие может начаться раньше. Проверка на размеченных окнах не измеряет время предупреждения в непрерывном потоке.</p>
+    </article>
+  </div>
+  <article class="card list" id="paperPanel" hidden>
+    <div class="eyebrow">OMNI · ЧАСОВЫЕ НАБЛЮДЕНИЯ</div>
+    <h2>Random Forest по протоколу Li et al. (2020)</h2>
+    <p id="paperProtocol"></p>
+    <div class="scroll"><table><thead><tr><th>Эксперимент</th><th>Accuracy</th><th>HKSS</th><th>CHOP</th><th>SBP</th><th>SRRP</th><th>EJECT</th></tr></thead><tbody id="paperResults"></tbody></table></div>
+    <p id="paperSettings"></p>
+    <p>В последних четырёх столбцах показана доля правильных ответов внутри каждого класса. CHOP — ветер из корональных дыр, SBP — из пояса стримеров, SRRP — из областей смены секторов, EJECT — выбросы.</p>
+    <p>Здесь определяется тип плазмы за час. У задачи другие классы и метрики, поэтому результаты нельзя напрямую сравнивать с обнаружением событий на Wind.</p>
+    <p><a href="https://doi.org/10.1029/2019EA000997" target="_blank" rel="noopener">Статья · таблица 3 ↗</a> · <a href="https://www.swl.ac.cn/~hli/research.html" target="_blank" rel="noopener">Эталонные данные авторов ↗</a></p>
+  </article>
+  <div id="windPanel">
+  <article class="card list">
+    <div class="eyebrow">WIND · СКОЛЬЗЯЩЕЕ ОКНО</div>
+    <h2>Обнаружение и тип события</h2>
+    <p>В каждом срезе ровно пять часов. При выборе горизонта меняются обе границы окна.</p>
+    <small class="rfNote">* В статье Li et al. (2020) Random Forest обучен на OMNI. Здесь мы обучили его на Wind с другими признаками.</small>
+    <div class="actions" id="horizon"></div>
+    <div class="windowTrack" aria-hidden="true"><div id="before"></div><div id="after"></div></div>
+    <p id="windowBounds"></p>
+    <label class="cohort"><input id="serviceOnly" type="checkbox"> Только окна, подходящие сервису на всех горизонтах</label>
+    <p id="coverageNote"></p>
+    <p>Balanced Accuracy — средняя полнота по классам. Разница рассчитана как результат iter7_full минус результат RF.</p>
+    <div class="scroll"><table><thead><tr><th>Задача</th><th>Окон</th><th>iter7_full</th><th>RF из статьи<sup>*</sup></th><th>Разница, п. п.</th></tr></thead><tbody id="metrics"></tbody></table></div>
+    <p id="detectionSummary"></p>
+    <p>Тип события проверяется на всех реальных событиях, включая пропущенные детектором. Итог по трём классам учитывает и пропуски, и ложные тревоги.</p>
+  </article>
+  <article class="card list">
+    <div class="eyebrow">ТОЛЬКО ITER7_FULL</div>
+    <div class="chartHead"><h2>Подтипы внутри класса</h2><button class="link" id="showIcme">Открыть пример ICME ↗</button></div>
+    <p>У RF три выходных класса. У трансформера есть дополнительные оценки для размеченных ICME и ударных волн SIR.</p>
+    <div class="scroll"><table><thead><tr><th>Задача</th><th>Разметка теста</th><th>Balanced Accuracy</th><th>Macro F1</th></tr></thead><tbody id="subtypes"></tbody></table></div>
+    <p>Для ICME использованы косвенные метки. Оболочку определяем по разнице времён начала ICME и магнитного препятствия, признак магнитного облака (MC) — по порогам магнитного поля.</p>
+    <p>Для FF/FR в тесте есть только прямые ударные волны. Качество различения прямых и обратных волн пока оценить нельзя.</p>
+  </article>
+  <article class="card list">
+    <h2>Метрики и ошибки по этапам</h2>
+    <div class="actions" id="task"></div>
+    <div class="scroll"><table><thead id="metricHead"></thead><tbody id="metricDetail"></tbody></table></div>
+    <p id="taskNote"></p>
+  </article>
+  <div id="matrices"></div>
+  <article class="card list"><h2>Как читать результаты</h2><p>Строки матриц соответствуют разметке, столбцы — ответу модели. На диагонали указано число верных ответов.</p>
+  <p>Обе модели получают по 301 минутной отметке, включая границы. Время из каталога используется только для выбора среза. У ICME это начало события, у SIR — вход в быстрый поток. На всех горизонтах применяются одни и те же веса и правила принятия решения. Будущие отсчёты исключены до обработки сигнала. Нормализация исходного трансформера учитывала весь набор. Качество непрерывного мониторинга SOLAR-1 отдельно не измерялось.</p></article>
+  </div>
+</section>
+<footer>Источники измерений <a href="https://www.spaceweather.gov/products/solar-wind">NOAA SWPC</a> · <a href="https://www.ncei.noaa.gov/cloud-access/space-weather-portal/">NCEI</a> · <a href="https://cdaweb.gsfc.nasa.gov/">NASA CDAWeb</a></footer>
+</main></body></html>

@@ -1,0 +1,1857 @@
+{
+  "version": "iter7_full+rf40-v2",
+  "train_size": 1625,
+  "test_size": 508,
+  "labels": [
+    "background",
+    "SIR_CIR",
+    "CME_ICME"
+  ],
+  "window_minutes": 300,
+  "results": [
+    {
+      "minutes": 30,
+      "start_minutes": -270,
+      "eligible_count": 356,
+      "test_size": 508,
+      "transformer": {
+        "balanced_accuracy": 0.4414446030263696,
+        "macro_f1": 0.45749541680357586,
+        "recall": {
+          "background": 0.9741379310344828,
+          "SIR_CIR": 0.17543859649122806,
+          "CME_ICME": 0.17475728155339806
+        },
+        "confusion": [
+          [
+            339,
+            3,
+            6
+          ],
+          [
+            46,
+            10,
+            1
+          ],
+          [
+            76,
+            9,
+            18
+          ]
+        ]
+      },
+      "forest": {
+        "balanced_accuracy": 0.5013508830663871,
+        "macro_f1": 0.5376187234594315,
+        "recall": {
+          "background": 0.9712643678160919,
+          "SIR_CIR": 0.19298245614035087,
+          "CME_ICME": 0.33980582524271846
+        },
+        "confusion": [
+          [
+            338,
+            3,
+            7
+          ],
+          [
+            44,
+            11,
+            2
+          ],
+          [
+            61,
+            7,
+            35
+          ]
+        ]
+      },
+      "stages": {
+        "objectness": {
+          "labels": [
+            "background",
+            "event"
+          ],
+          "test_size": 508,
+          "support": {
+            "background": 348,
+            "event": 160
+          },
+          "transformer": {
+            "balanced_accuracy": 0.6058189655172413,
+            "macro_f1": 0.6026107259514042,
+            "recall": {
+              "background": 0.9741379310344828,
+              "event": 0.2375
+            },
+            "confusion": [
+              [
+                339,
+                9
+              ],
+              [
+                122,
+                38
+              ]
+            ],
+            "event_precision": 0.8085106382978723,
+            "event_f1": 0.3671497584541063
+          },
+          "forest": {
+            "balanced_accuracy": 0.657507183908046,
+            "macro_f1": 0.6717516505127125,
+            "recall": {
+              "background": 0.9712643678160919,
+              "event": 0.34375
+            },
+            "confusion": [
+              [
+                338,
+                10
+              ],
+              [
+                105,
+                55
+              ]
+            ],
+            "event_precision": 0.8461538461538461,
+            "event_f1": 0.4888888888888889
+          }
+        },
+        "structure": {
+          "labels": [
+            "SIR_CIR",
+            "CME_ICME"
+          ],
+          "test_size": 160,
+          "support": {
+            "SIR_CIR": 57,
+            "CME_ICME": 103
+          },
+          "transformer": {
+            "balanced_accuracy": 0.6822517458695282,
+            "macro_f1": 0.6311203157360009,
+            "recall": {
+              "SIR_CIR": 0.8596491228070176,
+              "CME_ICME": 0.5048543689320388
+            },
+            "confusion": [
+              [
+                49,
+                8
+              ],
+              [
+                51,
+                52
+              ]
+            ]
+          },
+          "forest": {
+            "balanced_accuracy": 0.672032021802078,
+            "macro_f1": 0.6699086354258768,
+            "recall": {
+              "SIR_CIR": 0.5964912280701754,
+              "CME_ICME": 0.7475728155339806
+            },
+            "confusion": [
+              [
+                34,
+                23
+              ],
+              [
+                26,
+                77
+              ]
+            ]
+          },
+          "forest_ties": 1
+        },
+        "sheath": {
+          "labels": [
+            "sheathless",
+            "sheath"
+          ],
+          "test_size": 103,
+          "support": {
+            "sheathless": 25,
+            "sheath": 78
+          },
+          "transformer": {
+            "balanced_accuracy": 0.5733333333333333,
+            "macro_f1": 0.5541125541125541,
+            "recall": {
+              "sheathless": 0.48,
+              "sheath": 0.6666666666666666
+            },
+            "confusion": [
+              [
+                12,
+                13
+              ],
+              [
+                26,
+                52
+              ]
+            ]
+          },
+          "forest": null
+        },
+        "mc": {
+          "labels": [
+            "non_mc",
+            "mc"
+          ],
+          "test_size": 103,
+          "support": {
+            "non_mc": 36,
+            "mc": 67
+          },
+          "transformer": {
+            "balanced_accuracy": 0.6766169154228856,
+            "macro_f1": 0.6642962962962963,
+            "recall": {
+              "non_mc": 0.6666666666666666,
+              "mc": 0.6865671641791045
+            },
+            "confusion": [
+              [
+                24,
+                12
+              ],
+              [
+                21,
+                46
+              ]
+            ]
+          },
+          "forest": null
+        },
+        "sir_shock": {
+          "labels": [
+            "FF",
+            "FR"
+          ],
+          "test_size": 2,
+          "support": {
+            "FF": 2,
+            "FR": 0
+          },
+          "transformer": null,
+          "forest": null
+        }
+      },
+      "filtered": {
+        "test_size": 301,
+        "transformer": {
+          "balanced_accuracy": 0.4351356880758164,
+          "macro_f1": 0.43576608918417103,
+          "recall": {
+            "background": 0.9726775956284153,
+            "SIR_CIR": 0.15217391304347827,
+            "CME_ICME": 0.18055555555555555
+          },
+          "confusion": [
+            [
+              178,
+              2,
+              3
+            ],
+            [
+              38,
+              7,
+              1
+            ],
+            [
+              52,
+              7,
+              13
+            ]
+          ]
+        },
+        "forest": {
+          "balanced_accuracy": 0.5079921332594176,
+          "macro_f1": 0.5350818664875946,
+          "recall": {
+            "background": 0.9672131147540983,
+            "SIR_CIR": 0.1956521739130435,
+            "CME_ICME": 0.3611111111111111
+          },
+          "confusion": [
+            [
+              177,
+              2,
+              4
+            ],
+            [
+              36,
+              9,
+              1
+            ],
+            [
+              41,
+              5,
+              26
+            ]
+          ]
+        },
+        "stages": {
+          "objectness": {
+            "labels": [
+              "background",
+              "event"
+            ],
+            "test_size": 301,
+            "support": {
+              "background": 183,
+              "event": 118
+            },
+            "transformer": {
+              "balanced_accuracy": 0.6049828656108178,
+              "macro_f1": 0.5801089558156267,
+              "recall": {
+                "background": 0.9726775956284153,
+                "event": 0.23728813559322035
+              },
+              "confusion": [
+                [
+                  178,
+                  5
+                ],
+                [
+                  90,
+                  28
+                ]
+              ],
+              "event_precision": 0.8484848484848485,
+              "event_f1": 0.3708609271523179
+            },
+            "forest": {
+              "balanced_accuracy": 0.6573353709363712,
+              "macro_f1": 0.6535191734276402,
+              "recall": {
+                "background": 0.9672131147540983,
+                "event": 0.3474576271186441
+              },
+              "confusion": [
+                [
+                  177,
+                  6
+                ],
+                [
+                  77,
+                  41
+                ]
+              ],
+              "event_precision": 0.8723404255319149,
+              "event_f1": 0.49696969696969695
+            }
+          },
+          "structure": {
+            "labels": [
+              "SIR_CIR",
+              "CME_ICME"
+            ],
+            "test_size": 118,
+            "support": {
+              "SIR_CIR": 46,
+              "CME_ICME": 72
+            },
+            "transformer": {
+              "balanced_accuracy": 0.6708937198067633,
+              "macro_f1": 0.6261520737327189,
+              "recall": {
+                "SIR_CIR": 0.8695652173913043,
+                "CME_ICME": 0.4722222222222222
+              },
+              "confusion": [
+                [
+                  40,
+                  6
+                ],
+                [
+                  38,
+                  34
+                ]
+              ]
+            },
+            "forest": {
+              "balanced_accuracy": 0.6585144927536233,
+              "macro_f1": 0.6564389697648376,
+              "recall": {
+                "SIR_CIR": 0.6086956521739131,
+                "CME_ICME": 0.7083333333333334
+              },
+              "confusion": [
+                [
+                  28,
+                  18
+                ],
+                [
+                  21,
+                  51
+                ]
+              ]
+            },
+            "forest_ties": 1
+          },
+          "sheath": {
+            "labels": [
+              "sheathless",
+              "sheath"
+            ],
+            "test_size": 72,
+            "support": {
+              "sheathless": 19,
+              "sheath": 53
+            },
+            "transformer": {
+              "balanced_accuracy": 0.5953326713008937,
+              "macro_f1": 0.5855399493437716,
+              "recall": {
+                "sheathless": 0.47368421052631576,
+                "sheath": 0.7169811320754716
+              },
+              "confusion": [
+                [
+                  9,
+                  10
+                ],
+                [
+                  15,
+                  38
+                ]
+              ]
+            },
+            "forest": null
+          },
+          "mc": {
+            "labels": [
+              "non_mc",
+              "mc"
+            ],
+            "test_size": 72,
+            "support": {
+              "non_mc": 28,
+              "mc": 44
+            },
+            "transformer": {
+              "balanced_accuracy": 0.6266233766233766,
+              "macro_f1": 0.6246992782678429,
+              "recall": {
+                "non_mc": 0.5714285714285714,
+                "mc": 0.6818181818181818
+              },
+              "confusion": [
+                [
+                  16,
+                  12
+                ],
+                [
+                  14,
+                  30
+                ]
+              ]
+            },
+            "forest": null
+          },
+          "sir_shock": {
+            "labels": [
+              "FF",
+              "FR"
+            ],
+            "test_size": 2,
+            "support": {
+              "FF": 2,
+              "FR": 0
+            },
+            "transformer": null,
+            "forest": null
+          }
+        }
+      }
+    },
+    {
+      "minutes": 60,
+      "start_minutes": -240,
+      "eligible_count": 345,
+      "test_size": 508,
+      "transformer": {
+        "balanced_accuracy": 0.48226672305135115,
+        "macro_f1": 0.5055517466585816,
+        "recall": {
+          "background": 0.9741379310344828,
+          "SIR_CIR": 0.21052631578947367,
+          "CME_ICME": 0.2621359223300971
+        },
+        "confusion": [
+          [
+            339,
+            2,
+            7
+          ],
+          [
+            43,
+            12,
+            2
+          ],
+          [
+            57,
+            19,
+            27
+          ]
+        ]
+      },
+      "forest": {
+        "balanced_accuracy": 0.5171987971267304,
+        "macro_f1": 0.5530346875319958,
+        "recall": {
+          "background": 0.9683908045977011,
+          "SIR_CIR": 0.17543859649122806,
+          "CME_ICME": 0.4077669902912621
+        },
+        "confusion": [
+          [
+            337,
+            2,
+            9
+          ],
+          [
+            43,
+            10,
+            4
+          ],
+          [
+            55,
+            6,
+            42
+          ]
+        ]
+      },
+      "stages": {
+        "objectness": {
+          "labels": [
+            "background",
+            "event"
+          ],
+          "test_size": 508,
+          "support": {
+            "background": 348,
+            "event": 160
+          },
+          "transformer": {
+            "balanced_accuracy": 0.6745689655172413,
+            "macro_f1": 0.6927584159624465,
+            "recall": {
+              "background": 0.9741379310344828,
+              "event": 0.375
+            },
+            "confusion": [
+              [
+                339,
+                9
+              ],
+              [
+                100,
+                60
+              ]
+            ],
+            "event_precision": 0.8695652173913043,
+            "event_f1": 0.5240174672489083
+          },
+          "forest": {
+            "balanced_accuracy": 0.6779454022988506,
+            "macro_f1": 0.6964903337553923,
+            "recall": {
+              "background": 0.9683908045977011,
+              "event": 0.3875
+            },
+            "confusion": [
+              [
+                337,
+                11
+              ],
+              [
+                98,
+                62
+              ]
+            ],
+            "event_precision": 0.8493150684931506,
+            "event_f1": 0.5321888412017167
+          }
+        },
+        "structure": {
+          "labels": [
+            "SIR_CIR",
+            "CME_ICME"
+          ],
+          "test_size": 160,
+          "support": {
+            "SIR_CIR": 57,
+            "CME_ICME": 103
+          },
+          "transformer": {
+            "balanced_accuracy": 0.6841253619485608,
+            "macro_f1": 0.6426192248912574,
+            "recall": {
+              "SIR_CIR": 0.8245614035087719,
+              "CME_ICME": 0.5436893203883495
+            },
+            "confusion": [
+              [
+                47,
+                10
+              ],
+              [
+                47,
+                56
+              ]
+            ]
+          },
+          "forest": {
+            "balanced_accuracy": 0.7586441832737183,
+            "macro_f1": 0.7565922920892495,
+            "recall": {
+              "SIR_CIR": 0.7017543859649122,
+              "CME_ICME": 0.8155339805825242
+            },
+            "confusion": [
+              [
+                40,
+                17
+              ],
+              [
+                19,
+                84
+              ]
+            ]
+          },
+          "forest_ties": 5
+        },
+        "sheath": {
+          "labels": [
+            "sheathless",
+            "sheath"
+          ],
+          "test_size": 103,
+          "support": {
+            "sheathless": 25,
+            "sheath": 78
+          },
+          "transformer": {
+            "balanced_accuracy": 0.6846153846153846,
+            "macro_f1": 0.6640260950605779,
+            "recall": {
+              "sheathless": 0.6,
+              "sheath": 0.7692307692307693
+            },
+            "confusion": [
+              [
+                15,
+                10
+              ],
+              [
+                18,
+                60
+              ]
+            ]
+          },
+          "forest": null
+        },
+        "mc": {
+          "labels": [
+            "non_mc",
+            "mc"
+          ],
+          "test_size": 103,
+          "support": {
+            "non_mc": 36,
+            "mc": 67
+          },
+          "transformer": {
+            "balanced_accuracy": 0.6840796019900497,
+            "macro_f1": 0.6730158730158731,
+            "recall": {
+              "non_mc": 0.6666666666666666,
+              "mc": 0.7014925373134329
+            },
+            "confusion": [
+              [
+                24,
+                12
+              ],
+              [
+                20,
+                47
+              ]
+            ]
+          },
+          "forest": null
+        },
+        "sir_shock": {
+          "labels": [
+            "FF",
+            "FR"
+          ],
+          "test_size": 2,
+          "support": {
+            "FF": 2,
+            "FR": 0
+          },
+          "transformer": null,
+          "forest": null
+        }
+      },
+      "filtered": {
+        "test_size": 301,
+        "transformer": {
+          "balanced_accuracy": 0.4774062194767825,
+          "macro_f1": 0.48946360153256707,
+          "recall": {
+            "background": 0.9726775956284153,
+            "SIR_CIR": 0.1956521739130435,
+            "CME_ICME": 0.2638888888888889
+          },
+          "confusion": [
+            [
+              178,
+              2,
+              3
+            ],
+            [
+              36,
+              9,
+              1
+            ],
+            [
+              38,
+              15,
+              19
+            ]
+          ]
+        },
+        "forest": {
+          "balanced_accuracy": 0.5238939045959715,
+          "macro_f1": 0.5499158249158249,
+          "recall": {
+            "background": 0.9672131147540983,
+            "SIR_CIR": 0.17391304347826086,
+            "CME_ICME": 0.4305555555555556
+          },
+          "confusion": [
+            [
+              177,
+              1,
+              5
+            ],
+            [
+              36,
+              8,
+              2
+            ],
+            [
+              36,
+              5,
+              31
+            ]
+          ]
+        },
+        "stages": {
+          "objectness": {
+            "labels": [
+              "background",
+              "event"
+            ],
+            "test_size": 301,
+            "support": {
+              "background": 183,
+              "event": 118
+            },
+            "transformer": {
+              "balanced_accuracy": 0.6727794757803094,
+              "macro_f1": 0.6726684561910662,
+              "recall": {
+                "background": 0.9726775956284153,
+                "event": 0.3728813559322034
+              },
+              "confusion": [
+                [
+                  178,
+                  5
+                ],
+                [
+                  74,
+                  44
+                ]
+              ],
+              "event_precision": 0.8979591836734694,
+              "event_f1": 0.5269461077844312
+            },
+            "forest": {
+              "balanced_accuracy": 0.6785218116143373,
+              "macro_f1": 0.6803104575163399,
+              "recall": {
+                "background": 0.9672131147540983,
+                "event": 0.3898305084745763
+              },
+              "confusion": [
+                [
+                  177,
+                  6
+                ],
+                [
+                  72,
+                  46
+                ]
+              ],
+              "event_precision": 0.8846153846153846,
+              "event_f1": 0.5411764705882353
+            }
+          },
+          "structure": {
+            "labels": [
+              "SIR_CIR",
+              "CME_ICME"
+            ],
+            "test_size": 118,
+            "support": {
+              "SIR_CIR": 46,
+              "CME_ICME": 72
+            },
+            "transformer": {
+              "balanced_accuracy": 0.669987922705314,
+              "macro_f1": 0.6355670473317532,
+              "recall": {
+                "SIR_CIR": 0.8260869565217391,
+                "CME_ICME": 0.5138888888888888
+              },
+              "confusion": [
+                [
+                  38,
+                  8
+                ],
+                [
+                  35,
+                  37
+                ]
+              ]
+            },
+            "forest": {
+              "balanced_accuracy": 0.7475845410628019,
+              "macro_f1": 0.7445315416200076,
+              "recall": {
+                "SIR_CIR": 0.717391304347826,
+                "CME_ICME": 0.7777777777777778
+              },
+              "confusion": [
+                [
+                  33,
+                  13
+                ],
+                [
+                  16,
+                  56
+                ]
+              ]
+            },
+            "forest_ties": 4
+          },
+          "sheath": {
+            "labels": [
+              "sheathless",
+              "sheath"
+            ],
+            "test_size": 72,
+            "support": {
+              "sheathless": 19,
+              "sheath": 53
+            },
+            "transformer": {
+              "balanced_accuracy": 0.7288977159880834,
+              "macro_f1": 0.7054545454545454,
+              "recall": {
+                "sheathless": 0.6842105263157895,
+                "sheath": 0.7735849056603774
+              },
+              "confusion": [
+                [
+                  13,
+                  6
+                ],
+                [
+                  12,
+                  41
+                ]
+              ]
+            },
+            "forest": null
+          },
+          "mc": {
+            "labels": [
+              "non_mc",
+              "mc"
+            ],
+            "test_size": 72,
+            "support": {
+              "non_mc": 28,
+              "mc": 44
+            },
+            "transformer": {
+              "balanced_accuracy": 0.6331168831168831,
+              "macro_f1": 0.6285714285714286,
+              "recall": {
+                "non_mc": 0.6071428571428571,
+                "mc": 0.6590909090909091
+              },
+              "confusion": [
+                [
+                  17,
+                  11
+                ],
+                [
+                  15,
+                  29
+                ]
+              ]
+            },
+            "forest": null
+          },
+          "sir_shock": {
+            "labels": [
+              "FF",
+              "FR"
+            ],
+            "test_size": 2,
+            "support": {
+              "FF": 2,
+              "FR": 0
+            },
+            "transformer": null,
+            "forest": null
+          }
+        }
+      }
+    },
+    {
+      "minutes": 120,
+      "start_minutes": -180,
+      "eligible_count": 346,
+      "test_size": 508,
+      "transformer": {
+        "balanced_accuracy": 0.6078210256139177,
+        "macro_f1": 0.6330914859419083,
+        "recall": {
+          "background": 0.9655172413793104,
+          "SIR_CIR": 0.42105263157894735,
+          "CME_ICME": 0.4368932038834951
+        },
+        "confusion": [
+          [
+            336,
+            5,
+            7
+          ],
+          [
+            29,
+            24,
+            4
+          ],
+          [
+            33,
+            25,
+            45
+          ]
+        ]
+      },
+      "forest": {
+        "balanced_accuracy": 0.6317825587291518,
+        "macro_f1": 0.6666682877209192,
+        "recall": {
+          "background": 0.9425287356321839,
+          "SIR_CIR": 0.3508771929824561,
+          "CME_ICME": 0.6019417475728155
+        },
+        "confusion": [
+          [
+            328,
+            5,
+            15
+          ],
+          [
+            32,
+            20,
+            5
+          ],
+          [
+            33,
+            8,
+            62
+          ]
+        ]
+      },
+      "stages": {
+        "objectness": {
+          "labels": [
+            "background",
+            "event"
+          ],
+          "test_size": 508,
+          "support": {
+            "background": 348,
+            "event": 160
+          },
+          "transformer": {
+            "balanced_accuracy": 0.7890086206896552,
+            "macro_f1": 0.813365107735081,
+            "recall": {
+              "background": 0.9655172413793104,
+              "event": 0.6125
+            },
+            "confusion": [
+              [
+                336,
+                12
+              ],
+              [
+                62,
+                98
+              ]
+            ],
+            "event_precision": 0.8909090909090909,
+            "event_f1": 0.725925925925926
+          },
+          "forest": {
+            "balanced_accuracy": 0.7681393678160919,
+            "macro_f1": 0.788099619678567,
+            "recall": {
+              "background": 0.9425287356321839,
+              "event": 0.59375
+            },
+            "confusion": [
+              [
+                328,
+                20
+              ],
+              [
+                65,
+                95
+              ]
+            ],
+            "event_precision": 0.8260869565217391,
+            "event_f1": 0.6909090909090909
+          }
+        },
+        "structure": {
+          "labels": [
+            "SIR_CIR",
+            "CME_ICME"
+          ],
+          "test_size": 160,
+          "support": {
+            "SIR_CIR": 57,
+            "CME_ICME": 103
+          },
+          "transformer": {
+            "balanced_accuracy": 0.7238971214443877,
+            "macro_f1": 0.6952380952380952,
+            "recall": {
+              "SIR_CIR": 0.8070175438596491,
+              "CME_ICME": 0.6407766990291263
+            },
+            "confusion": [
+              [
+                46,
+                11
+              ],
+              [
+                37,
+                66
+              ]
+            ]
+          },
+          "forest": {
+            "balanced_accuracy": 0.7674161130982797,
+            "macro_f1": 0.7642204538756263,
+            "recall": {
+              "SIR_CIR": 0.7192982456140351,
+              "CME_ICME": 0.8155339805825242
+            },
+            "confusion": [
+              [
+                41,
+                16
+              ],
+              [
+                19,
+                84
+              ]
+            ]
+          },
+          "forest_ties": 2
+        },
+        "sheath": {
+          "labels": [
+            "sheathless",
+            "sheath"
+          ],
+          "test_size": 103,
+          "support": {
+            "sheathless": 25,
+            "sheath": 78
+          },
+          "transformer": {
+            "balanced_accuracy": 0.7638461538461538,
+            "macro_f1": 0.7360205032618825,
+            "recall": {
+              "sheathless": 0.72,
+              "sheath": 0.8076923076923077
+            },
+            "confusion": [
+              [
+                18,
+                7
+              ],
+              [
+                15,
+                63
+              ]
+            ]
+          },
+          "forest": null
+        },
+        "mc": {
+          "labels": [
+            "non_mc",
+            "mc"
+          ],
+          "test_size": 103,
+          "support": {
+            "non_mc": 36,
+            "mc": 67
+          },
+          "transformer": {
+            "balanced_accuracy": 0.7095771144278606,
+            "macro_f1": 0.7146206308610401,
+            "recall": {
+              "non_mc": 0.5833333333333334,
+              "mc": 0.835820895522388
+            },
+            "confusion": [
+              [
+                21,
+                15
+              ],
+              [
+                11,
+                56
+              ]
+            ]
+          },
+          "forest": null
+        },
+        "sir_shock": {
+          "labels": [
+            "FF",
+            "FR"
+          ],
+          "test_size": 2,
+          "support": {
+            "FF": 2,
+            "FR": 0
+          },
+          "transformer": null,
+          "forest": null
+        }
+      },
+      "filtered": {
+        "test_size": 301,
+        "transformer": {
+          "balanced_accuracy": 0.5999610622739632,
+          "macro_f1": 0.6226537404698324,
+          "recall": {
+            "background": 0.9562841530054644,
+            "SIR_CIR": 0.41304347826086957,
+            "CME_ICME": 0.4305555555555556
+          },
+          "confusion": [
+            [
+              175,
+              5,
+              3
+            ],
+            [
+              25,
+              19,
+              2
+            ],
+            [
+              23,
+              18,
+              31
+            ]
+          ]
+        },
+        "forest": {
+          "balanced_accuracy": 0.6329426361500489,
+          "macro_f1": 0.6650342532312452,
+          "recall": {
+            "background": 0.9398907103825137,
+            "SIR_CIR": 0.34782608695652173,
+            "CME_ICME": 0.6111111111111112
+          },
+          "confusion": [
+            [
+              172,
+              2,
+              9
+            ],
+            [
+              28,
+              16,
+              2
+            ],
+            [
+              21,
+              7,
+              44
+            ]
+          ]
+        },
+        "stages": {
+          "objectness": {
+            "labels": [
+              "background",
+              "event"
+            ],
+            "test_size": 301,
+            "support": {
+              "background": 183,
+              "event": 118
+            },
+            "transformer": {
+              "balanced_accuracy": 0.7747522459942576,
+              "macro_f1": 0.7881773399014778,
+              "recall": {
+                "background": 0.9562841530054644,
+                "event": 0.5932203389830508
+              },
+              "confusion": [
+                [
+                  175,
+                  8
+                ],
+                [
+                  48,
+                  70
+                ]
+              ],
+              "event_precision": 0.8974358974358975,
+              "event_f1": 0.7142857142857143
+            },
+            "forest": {
+              "balanced_accuracy": 0.762318236547189,
+              "macro_f1": 0.7742274227422743,
+              "recall": {
+                "background": 0.9398907103825137,
+                "event": 0.5847457627118644
+              },
+              "confusion": [
+                [
+                  172,
+                  11
+                ],
+                [
+                  49,
+                  69
+                ]
+              ],
+              "event_precision": 0.8625,
+              "event_f1": 0.696969696969697
+            }
+          },
+          "structure": {
+            "labels": [
+              "SIR_CIR",
+              "CME_ICME"
+            ],
+            "test_size": 118,
+            "support": {
+              "SIR_CIR": 46,
+              "CME_ICME": 72
+            },
+            "transformer": {
+              "balanced_accuracy": 0.7116545893719807,
+              "macro_f1": 0.6858766817756674,
+              "recall": {
+                "SIR_CIR": 0.8260869565217391,
+                "CME_ICME": 0.5972222222222222
+              },
+              "confusion": [
+                [
+                  38,
+                  8
+                ],
+                [
+                  29,
+                  43
+                ]
+              ]
+            },
+            "forest": {
+              "balanced_accuracy": 0.7584541062801933,
+              "macro_f1": 0.7541666666666667,
+              "recall": {
+                "SIR_CIR": 0.7391304347826086,
+                "CME_ICME": 0.7777777777777778
+              },
+              "confusion": [
+                [
+                  34,
+                  12
+                ],
+                [
+                  16,
+                  56
+                ]
+              ]
+            },
+            "forest_ties": 2
+          },
+          "sheath": {
+            "labels": [
+              "sheathless",
+              "sheath"
+            ],
+            "test_size": 72,
+            "support": {
+              "sheathless": 19,
+              "sheath": 53
+            },
+            "transformer": {
+              "balanced_accuracy": 0.7477656405163853,
+              "macro_f1": 0.73109243697479,
+              "recall": {
+                "sheathless": 0.6842105263157895,
+                "sheath": 0.8113207547169812
+              },
+              "confusion": [
+                [
+                  13,
+                  6
+                ],
+                [
+                  10,
+                  43
+                ]
+              ]
+            },
+            "forest": null
+          },
+          "mc": {
+            "labels": [
+              "non_mc",
+              "mc"
+            ],
+            "test_size": 72,
+            "support": {
+              "non_mc": 28,
+              "mc": 44
+            },
+            "transformer": {
+              "balanced_accuracy": 0.676948051948052,
+              "macro_f1": 0.6812144212523719,
+              "recall": {
+                "non_mc": 0.5357142857142857,
+                "mc": 0.8181818181818182
+              },
+              "confusion": [
+                [
+                  15,
+                  13
+                ],
+                [
+                  8,
+                  36
+                ]
+              ]
+            },
+            "forest": null
+          },
+          "sir_shock": {
+            "labels": [
+              "FF",
+              "FR"
+            ],
+            "test_size": 2,
+            "support": {
+              "FF": 2,
+              "FR": 0
+            },
+            "transformer": null,
+            "forest": null
+          }
+        }
+      }
+    },
+    {
+      "minutes": 180,
+      "start_minutes": -120,
+      "eligible_count": 347,
+      "test_size": 508,
+      "transformer": {
+        "balanced_accuracy": 0.702587919972904,
+        "macro_f1": 0.7334533477129171,
+        "recall": {
+          "background": 0.9626436781609196,
+          "SIR_CIR": 0.3684210526315789,
+          "CME_ICME": 0.7766990291262136
+        },
+        "confusion": [
+          [
+            335,
+            4,
+            9
+          ],
+          [
+            29,
+            21,
+            7
+          ],
+          [
+            17,
+            6,
+            80
+          ]
+        ]
+      },
+      "forest": {
+        "balanced_accuracy": 0.6560901332675512,
+        "macro_f1": 0.6854782095486596,
+        "recall": {
+          "background": 0.9396551724137931,
+          "SIR_CIR": 0.3684210526315789,
+          "CME_ICME": 0.6601941747572816
+        },
+        "confusion": [
+          [
+            327,
+            5,
+            16
+          ],
+          [
+            27,
+            21,
+            9
+          ],
+          [
+            28,
+            7,
+            68
+          ]
+        ]
+      },
+      "stages": {
+        "objectness": {
+          "labels": [
+            "background",
+            "event"
+          ],
+          "test_size": 508,
+          "support": {
+            "background": 348,
+            "event": 160
+          },
+          "transformer": {
+            "balanced_accuracy": 0.8375718390804598,
+            "macro_f1": 0.8567461512357628,
+            "recall": {
+              "background": 0.9626436781609196,
+              "event": 0.7125
+            },
+            "confusion": [
+              [
+                335,
+                13
+              ],
+              [
+                46,
+                114
+              ]
+            ],
+            "event_precision": 0.8976377952755905,
+            "event_f1": 0.794425087108014
+          },
+          "forest": {
+            "balanced_accuracy": 0.7979525862068966,
+            "macro_f1": 0.8150780726123192,
+            "recall": {
+              "background": 0.9396551724137931,
+              "event": 0.65625
+            },
+            "confusion": [
+              [
+                327,
+                21
+              ],
+              [
+                55,
+                105
+              ]
+            ],
+            "event_precision": 0.8333333333333334,
+            "event_f1": 0.7342657342657343
+          }
+        },
+        "structure": {
+          "labels": [
+            "SIR_CIR",
+            "CME_ICME"
+          ],
+          "test_size": 160,
+          "support": {
+            "SIR_CIR": 57,
+            "CME_ICME": 103
+          },
+          "transformer": {
+            "balanced_accuracy": 0.8277124850962357,
+            "macro_f1": 0.8289940575434996,
+            "recall": {
+              "SIR_CIR": 0.7719298245614035,
+              "CME_ICME": 0.883495145631068
+            },
+            "confusion": [
+              [
+                44,
+                13
+              ],
+              [
+                12,
+                91
+              ]
+            ]
+          },
+          "forest": {
+            "balanced_accuracy": 0.7868335888264351,
+            "macro_f1": 0.7879526313539396,
+            "recall": {
+              "SIR_CIR": 0.7192982456140351,
+              "CME_ICME": 0.8543689320388349
+            },
+            "confusion": [
+              [
+                41,
+                16
+              ],
+              [
+                15,
+                88
+              ]
+            ]
+          },
+          "forest_ties": 2
+        },
+        "sheath": {
+          "labels": [
+            "sheathless",
+            "sheath"
+          ],
+          "test_size": 103,
+          "support": {
+            "sheathless": 25,
+            "sheath": 78
+          },
+          "transformer": {
+            "balanced_accuracy": 0.8174358974358974,
+            "macro_f1": 0.7692652329749103,
+            "recall": {
+              "sheathless": 0.84,
+              "sheath": 0.7948717948717948
+            },
+            "confusion": [
+              [
+                21,
+                4
+              ],
+              [
+                16,
+                62
+              ]
+            ]
+          },
+          "forest": null
+        },
+        "mc": {
+          "labels": [
+            "non_mc",
+            "mc"
+          ],
+          "test_size": 103,
+          "support": {
+            "non_mc": 36,
+            "mc": 67
+          },
+          "transformer": {
+            "balanced_accuracy": 0.7854477611940298,
+            "macro_f1": 0.7798473282442748,
+            "recall": {
+              "non_mc": 0.75,
+              "mc": 0.8208955223880597
+            },
+            "confusion": [
+              [
+                27,
+                9
+              ],
+              [
+                12,
+                55
+              ]
+            ]
+          },
+          "forest": null
+        },
+        "sir_shock": {
+          "labels": [
+            "FF",
+            "FR"
+          ],
+          "test_size": 2,
+          "support": {
+            "FF": 2,
+            "FR": 0
+          },
+          "transformer": null,
+          "forest": null
+        }
+      },
+      "filtered": {
+        "test_size": 301,
+        "transformer": {
+          "balanced_accuracy": 0.7056472901982523,
+          "macro_f1": 0.7369153190749435,
+          "recall": {
+            "background": 0.9617486338797814,
+            "SIR_CIR": 0.391304347826087,
+            "CME_ICME": 0.7638888888888888
+          },
+          "confusion": [
+            [
+              176,
+              3,
+              4
+            ],
+            [
+              24,
+              18,
+              4
+            ],
+            [
+              13,
+              4,
+              55
+            ]
+          ]
+        },
+        "forest": {
+          "balanced_accuracy": 0.6403804017845358,
+          "macro_f1": 0.6676688345780072,
+          "recall": {
+            "background": 0.9344262295081968,
+            "SIR_CIR": 0.34782608695652173,
+            "CME_ICME": 0.6388888888888888
+          },
+          "confusion": [
+            [
+              171,
+              2,
+              10
+            ],
+            [
+              24,
+              16,
+              6
+            ],
+            [
+              20,
+              6,
+              46
+            ]
+          ]
+        },
+        "stages": {
+          "objectness": {
+            "labels": [
+              "background",
+              "event"
+            ],
+            "test_size": 301,
+            "support": {
+              "background": 183,
+              "event": 118
+            },
+            "transformer": {
+              "balanced_accuracy": 0.8240946559229415,
+              "macro_f1": 0.8376483279395901,
+              "recall": {
+                "background": 0.9617486338797814,
+                "event": 0.6864406779661016
+              },
+              "confusion": [
+                [
+                  176,
+                  7
+                ],
+                [
+                  37,
+                  81
+                ]
+              ],
+              "event_precision": 0.9204545454545454,
+              "event_f1": 0.7864077669902912
+            },
+            "forest": {
+              "balanced_accuracy": 0.7807724367879967,
+              "macro_f1": 0.7923933392452458,
+              "recall": {
+                "background": 0.9344262295081968,
+                "event": 0.6271186440677966
+              },
+              "confusion": [
+                [
+                  171,
+                  12
+                ],
+                [
+                  44,
+                  74
+                ]
+              ],
+              "event_precision": 0.8604651162790697,
+              "event_f1": 0.7254901960784313
+            }
+          },
+          "structure": {
+            "labels": [
+              "SIR_CIR",
+              "CME_ICME"
+            ],
+            "test_size": 118,
+            "support": {
+              "SIR_CIR": 46,
+              "CME_ICME": 72
+            },
+            "transformer": {
+              "balanced_accuracy": 0.8327294685990339,
+              "macro_f1": 0.8314158959320249,
+              "recall": {
+                "SIR_CIR": 0.8043478260869565,
+                "CME_ICME": 0.8611111111111112
+              },
+              "confusion": [
+                [
+                  37,
+                  9
+                ],
+                [
+                  10,
+                  62
+                ]
+              ]
+            },
+            "forest": {
+              "balanced_accuracy": 0.7753623188405797,
+              "macro_f1": 0.7764304660856385,
+              "recall": {
+                "SIR_CIR": 0.717391304347826,
+                "CME_ICME": 0.8333333333333334
+              },
+              "confusion": [
+                [
+                  33,
+                  13
+                ],
+                [
+                  12,
+                  60
+                ]
+              ]
+            },
+            "forest_ties": 2
+          },
+          "sheath": {
+            "labels": [
+              "sheathless",
+              "sheath"
+            ],
+            "test_size": 72,
+            "support": {
+              "sheathless": 19,
+              "sheath": 53
+            },
+            "transformer": {
+              "balanced_accuracy": 0.8435948361469712,
+              "macro_f1": 0.7946918183812239,
+              "recall": {
+                "sheathless": 0.8947368421052632,
+                "sheath": 0.7924528301886793
+              },
+              "confusion": [
+                [
+                  17,
+                  2
+                ],
+                [
+                  11,
+                  42
+                ]
+              ]
+            },
+            "forest": null
+          },
+          "mc": {
+            "labels": [
+              "non_mc",
+              "mc"
+            ],
+            "test_size": 72,
+            "support": {
+              "non_mc": 28,
+              "mc": 44
+            },
+            "transformer": {
+              "balanced_accuracy": 0.7662337662337663,
+              "macro_f1": 0.7662337662337663,
+              "recall": {
+                "non_mc": 0.7142857142857143,
+                "mc": 0.8181818181818182
+              },
+              "confusion": [
+                [
+                  20,
+                  8
+                ],
+                [
+                  8,
+                  36
+                ]
+              ]
+            },
+            "forest": null
+          },
+          "sir_shock": {
+            "labels": [
+              "FF",
+              "FR"
+            ],
+            "test_size": 2,
+            "support": {
+              "FF": 2,
+              "FR": 0
+            },
+            "transformer": null,
+            "forest": null
+          }
+        }
+      }
+    }
+  ]
+}

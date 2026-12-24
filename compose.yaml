@@ -1,0 +1,27 @@
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: solar
+      POSTGRES_DB: solar
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Run ./start.sh first}
+    volumes:
+      - solar_pg:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U solar -d solar"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+  api:
+    build: .
+    ports:
+      - "127.0.0.1:${PORT:-8000}:8000"
+    environment:
+      DATABASE_URL: postgresql+psycopg://solar:${POSTGRES_PASSWORD}@db:5432/solar
+      JWT_SECRET: ${JWT_SECRET:?Run ./start.sh first}
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD:?Run ./start.sh first}
+    depends_on:
+      db:
+        condition: service_healthy
+volumes:
+  solar_pg:

@@ -1,0 +1,58 @@
+{
+  "article": "https://doi.org/10.1029/2019EA000997",
+  "data": "https://www.swl.ac.cn/~hli/sw_classification/SW_reference_std.txt",
+  "sha256": "b10d6b0c7bd0e3bfee81c569058d48410677fe3651ee1ee4a119d1dc4c841142",
+  "features": [
+    "Bt",
+    "Np",
+    "Tp(K)",
+    "Vp",
+    "Na/Np",
+    "Tex/Tp",
+    "Sp",
+    "Mf"
+  ],
+  "class_counts": {
+    "CHOP": 2881,
+    "SBP": 2215,
+    "SRRP": 1694,
+    "EJECT": 1835
+  },
+  "sample_count": 8625,
+  "test_count": 2157,
+  "runs": 100,
+  "train_fraction": 0.75,
+  "sklearn": "1.6.1",
+  "trees": 100,
+  "seed": 42,
+  "published": {
+    "accuracy": 0.923,
+    "hkss": 0.895,
+    "per_class": {
+      "CHOP": 0.993,
+      "SBP": 0.902,
+      "SRRP": 0.816,
+      "EJECT": 0.941
+    }
+  },
+  "reproduced": {
+    "accuracy": 0.9232174316179882,
+    "hkss": 0.8946165729873257,
+    "per_class": {
+      "CHOP": 0.9939384653204846,
+      "SBP": 0.903322196353111,
+      "SRRP": 0.8076251134519115,
+      "EJECT": 0.9419474790701294
+    }
+  },
+  "std": {
+    "accuracy": 0.005138629828395981,
+    "hkss": 0.0069028716432342745,
+    "per_class": {
+      "CHOP": 0.0027416527261127006,
+      "SBP": 0.01335993106474362,
+      "SRRP": 0.017776686135147886,
+      "EJECT": 0.012187737617348012
+    }
+  }
+}
